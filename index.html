@@ -7,32 +7,76 @@
 <style>
   body { font-family: Georgia, serif; max-width: 750px; margin: 40px auto; padding: 0 15px; line-height: 1.5; }
   img { max-width: 100%; }
-  table { border-collapse: collapse; }
-  td, th { border: 1px solid #999; padding: 4px 10px; }
+  table { border-collapse: collapse; margin: 10px 0; }
+  td, th { border: 1px solid #999; padding: 4px 10px; vertical-align: top; }
+  .eq { font-family: "Courier New", monospace; margin: 10px 25px; }
 </style>
 </head>
 <body>
 
 <h1>Torque Converter Dissection</h1>
-<p>For our fluid mechanical dissection project, we are taking apart an automotive torque converter.</p>
+<p>For our fluid mechanical dissection project, we are taking apart a torque converter from an automatic transmission.</p>
+<p>Group: [names]<br>
+Unit: [vehicle / transmission it came from]<br>
+MAE 3230, Cornell University, Fall 2026</p>
 
-<h2>Overview</h2>
-<p>Coming soon.</p>
+<h2>What a torque converter does</h2>
+<p>In a car with an automatic transmission, the torque converter sits between the engine and the transmission and takes the place of a clutch. There is no solid mechanical connection between the input and output. Power is carried by transmission fluid (ATF) moving between two sets of blades. Because of this, the engine can idle while the car is stopped in gear without stalling.</p>
+<p>A torque converter also does something a simple fluid coupling can't: at low output speeds it multiplies torque. When the car is pulling away from a stop, the transmission can receive about twice the torque the engine is putting out.</p>
 
 <h2>Components</h2>
 <table>
-  <tr><th>Part</th><th>Function</th></tr>
-  <tr><td>Impeller (pump)</td><td></td></tr>
-  <tr><td>Turbine</td><td></td></tr>
-  <tr><td>Stator</td><td></td></tr>
-  <tr><td>Lock-up clutch</td><td></td></tr>
+  <tr><th>Part</th><th>Connected to</th><th>Function</th></tr>
+  <tr><td>Cover (front shell)</td><td>Engine flexplate</td><td>Spins with the engine and holds the fluid. It is welded to the impeller shell, so the unit is sealed.</td></tr>
+  <tr><td>Impeller (pump)</td><td>Cover, engine speed</td><td>Curved blades on the rear shell. As it spins it throws fluid outward and toward the turbine, the same way a centrifugal pump does.</td></tr>
+  <tr><td>Turbine</td><td>Transmission input shaft (splined)</td><td>Catches the fluid coming off the impeller. The fluid's angular momentum gets turned into torque on the shaft.</td></tr>
+  <tr><td>Stator</td><td>Transmission case, through a one-way clutch</td><td>Small blade row in the center. It redirects fluid coming back from the turbine before it re-enters the impeller. This is where the torque multiplication comes from.</td></tr>
+  <tr><td>One-way clutch</td><td>Stator hub</td><td>Holds the stator still at low speed ratio and lets it freewheel once the turbine catches up.</td></tr>
+  <tr><td>Lock-up clutch</td><td>Turbine and cover</td><td>Friction plate that locks the turbine to the cover at cruising speed, so nothing slips and no power is lost in the fluid.</td></tr>
+  <tr><td>Damper springs</td><td>Lock-up clutch</td><td>Soak up engine torque pulses when the clutch is locked.</td></tr>
 </table>
 
-<h2>Photos</h2>
-<p>Coming soon.</p>
+<h2>How it works</h2>
+<p>The fluid travels in a loop. The impeller pushes it radially outward, the outer shell turns it into the turbine, it moves inward through the turbine blades, and it passes through the stator on its way back into the impeller. Seen from the side this makes a doughnut-shaped (toroidal) circulation. At the same time the whole mass of fluid is spinning around the shaft axis.</p>
+<p>There are three operating ranges:</p>
+<p><b>Stall.</b> The turbine is held still (brakes on, in gear) and the engine is turning. The flow through the loop and the slip are at their maximum, and so is the torque multiplication. Most of the input power turns into heat in the fluid.</p>
+<p><b>Acceleration.</b> The turbine speeds up, the slip goes down, and the torque ratio drops off. The stator is still held by its one-way clutch and keeps turning the returning flow.</p>
+<p><b>Coupling.</b> At a turbine-to-impeller speed ratio of about 0.85 to 0.9, the flow leaving the turbine begins to strike the back of the stator blades. The one-way clutch lets the stator spin freely, and from there the unit acts as a plain fluid coupling with a torque ratio of about 1. The lock-up clutch can then engage to get rid of the remaining slip.</p>
 
 <h2>Analysis</h2>
-<p>Coming soon.</p>
+<p>Each blade row is a turbomachine, so torque comes from the change in the fluid's angular momentum as it passes through the row (Euler turbomachine equation):</p>
+<p class="eq">T = m_dot * (r_out * V_theta,out - r_in * V_theta,in)</p>
+<p>where m_dot is the mass flow rate around the loop, r is radius, and V_theta is the tangential (swirl) velocity of the fluid.</p>
+<p>The fluid loop is a closed system with three blade rows. In steady operation the fluid's angular momentum doesn't change over a full lap, so the torques on the three elements have to add to zero:</p>
+<p class="eq">T_turbine = T_impeller + T_stator</p>
+<p>The stator is the only part that pushes against the transmission case. That's why the turbine can get more torque than the engine puts in. If the stator weren't there, fluid leaving the turbine would come back into the impeller swirling against the impeller's rotation, and the engine would have to work against it. The stator turns that flow so it re-enters the impeller swirling the same way the impeller turns.</p>
+<p>The usual performance numbers are:</p>
+<p class="eq">Speed ratio  SR = omega_turbine / omega_impeller<br>
+Torque ratio TR = T_turbine / T_impeller<br>
+Efficiency   eta = TR * SR</p>
+<p>At stall SR = 0, so the efficiency is zero even though TR is at its maximum, typically around 2 for automotive converters. Efficiency climbs as SR rises, then drops near the coupling point until the stator freewheels. Whatever power is lost (1 - eta) goes into heating the ATF. That is why automatics have a transmission cooler and why the lock-up clutch matters for fuel economy.</p>
+
+<h2>What we found</h2>
+<p>[How we opened it: the converter is welded shut, so explain how you cut it open.]</p>
+<table>
+  <tr><th>Measurement</th><th>Value</th></tr>
+  <tr><td>Outer diameter</td><td>[ ]</td></tr>
+  <tr><td>Impeller blade count</td><td>[ ]</td></tr>
+  <tr><td>Turbine blade count</td><td>[ ]</td></tr>
+  <tr><td>Stator blade count</td><td>[ ]</td></tr>
+  <tr><td>Lock-up clutch present?</td><td>[ ]</td></tr>
+</table>
+<p>[Observations: blade curvature, wear, discoloration from heat, condition of the clutch material, anything surprising.]</p>
+
+<h2>Photos</h2>
+<p>[Add photos to the images folder and list them here.]</p>
+<!-- copy this block for each photo:
+<p><img src="images/photo1.jpg" alt="Torque converter"><br>
+Caption goes here.</p>
+-->
+
+<h2>References</h2>
+<p>B. J. Kirby, <i>How Fluid Machines Work</i>, Ch. 2: Turbomachines.</p>
 
 </body>
 </html>
